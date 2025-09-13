@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Vizualizacije</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Raleway',sans-serif;color:#222;background:#fff;overflow-x:hidden;}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top:0;
+  width:100%;
+  padding:20px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);
+  z-index:1000;
+}
+.navbar .logo img{height:50px;width:50px;border-radius:50%;object-fit:cover;border:2px solid #111;}
+.navbar .nav-links{list-style:none;display:flex;gap:30px;}
+.navbar .nav-links li a{text-decoration:none;color:#111;font-weight:600;letter-spacing:1px;position:relative;}
+.navbar .nav-links li a::after{content:"";position:absolute;bottom:-4px;left:0;width:0%;height:2px;background:#111;transition:.3s;}
+.navbar .nav-links li a:hover::after{width:100%;}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:22px;height:3px;background:#111;transition:all 0.3s ease;}
+
+/* HERO */
+.hero{height:100vh;position:relative;overflow:hidden;}
+.slides{position:relative;width:100%;height:100%;}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide 16s infinite;}
+.slides img:nth-child(1){animation-delay:0s;}
+.slides img:nth-child(2){animation-delay:4s;}
+.slides img:nth-child(3){animation-delay:8s;}
+.slides img:nth-child(4){animation-delay:12s;}
+@keyframes slide{0%{opacity:0;}5%{opacity:1;}25%{opacity:1;}30%{opacity:0;}100%{opacity:0;}}
+
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,0.35);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px;}
+.overlay h1{font-family:'Montserrat',sans-serif;font-size:3.5rem;font-weight:700;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,0.6);margin-bottom:20px;}
+.overlay p{font-size:1.3rem;color:#f5f5f5;margin-bottom:30px;}
+.overlay a{padding:14px 32px;border:2px solid #fff;border-radius:50px;color:#fff;font-weight:600;text-decoration:none;transition:all .3s;}
+.overlay a:hover{background:#fff;color:#111;}
+
+/* STA NUDIMO */
+.sta-nudimo{padding:120px 20px;text-align:center;}
+.sta-nudimo h2{font-family:'Montserrat',sans-serif;font-size:2.5rem;margin-bottom:40px;}
+.sta-nudimo .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;max-width:1200px;margin:0 auto;}
+.sta-nudimo .card{background:#fff;padding:30px 20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.1);text-align:center;transition:all .3s;}
+.sta-nudimo .card i{font-size:3rem;color:#111;margin-bottom:15px;transition:color .3s;}
+.sta-nudimo .card h3{font-size:1.2rem;margin-bottom:10px;}
+.sta-nudimo .card p{font-size:1rem;color:#555;}
+.sta-nudimo .card:hover i,
+.sta-nudimo .card:hover{color:#a0522d;background:#f5f0e1;}
+
+/* ROOMS */
+.rooms{padding:120px 20px;background:#fafafa;text-align:center;}
+.rooms h2{font-size:2.5rem;font-family:'Montserrat',sans-serif;margin-bottom:50px;}
+.rooms .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;}
+.rooms .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.1);text-decoration:none;color:inherit;transition:all .3s;}
+.rooms .card img{width:100%;height:200px;object-fit:cover;}
+.rooms .card h3{padding:20px;font-size:1.2rem;font-weight:600;color:#111;}
+.rooms .card:hover{transform:translateY(-8px); box-shadow:0 10px 25px rgba(0,0,0,0.15);}
+
+/* PROCES */
+.proces{padding:120px 20px;text-align:center;}
+.proces h2{font-size:2.5rem;font-family:'Montserrat',sans-serif;margin-bottom:50px;}
+.proces .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;max-width:1200px;margin:0 auto;}
+.proces .step{background:#fff;padding:30px 20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.1);}
+.proces .circle{width:50px;height:50px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 15px;}
+.proces h3{margin-bottom:10px;}
+
+/* KONTAKT */
+.kontakt{padding:120px 20px;display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1200px;margin:0 auto;}
+.kontakt-info h2{margin-bottom:30px;}
+.kontakt-item{margin-bottom:15px;font-size:1.1rem;}
+.kontakt-item i{margin-right:10px;}
+.mapa iframe{width:100%;height:100%;border:0;}
+
+/* MEDIA QUERIES */
+@media(max-width:768px){
+  .hamburger{display:flex;}
+  .nav-links{position:fixed;top:70px;right:20px;background:#fff;flex-direction:column;padding:20px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1);opacity:0;visibility:hidden;transform:translateY(-20px);transition:.3s;}
+  .nav-links.active{opacity:1;visibility:visible;transform:translateY(0);}
+  .hero .overlay h1{font-size:2rem;}
+  .hero .overlay p{font-size:1rem;}
+  .hero .overlay a{padding:10px 24px;font-size:.9rem;}
+  .kontakt{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .navbar{padding:10px 15px;}
+  .nav-links{right:5px;}
+  .hamburger span{width:20px;}
+  .hero .overlay h1{font-size:1.5rem;}
+  .hero .overlay p{font-size:.9rem;}
+  .hero .overlay a{padding:8px 20px;font-size:.8rem;}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><img src="logo.png" alt="Logo"></div>
+  <ul class="nav-links">
+    <li><a href="#">Početna</a></li>
+    <li><a href="#o-nama">Usluge</a></li>
+    <li><a href="#proces">Proces</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="slides">
+    <img src="slika1.jpg" alt="">
+    <img src="slika2.jpg" alt="">
+    <img src="slika3.jpg" alt="">
+    <img src="slika4.jpg" alt="">
+  </div>
+  <div class="overlay">
+    <h1>Vaš prostor, naš dizajn</h1>
+    <p>3D vizualizacije, adaptacije i namještaj po mjeri</p>
+    <a href="#kontakt">Kontaktirajte nas</a>
+  </div>
+</section>
+
+<section class="sta-nudimo" id="o-nama">
+  <h2>Šta nudimo?</h2>
+  <div class="cards">
+    <div class="card"><i class="fa-solid fa-cube"></i><h3>3D vizualizacija</h3><p>Realistični prikazi prostora prije početka radova.</p></div>
+    <div class="card"><i class="fa-solid fa-building"></i><h3>Adaptacija stanova</h3><p>Od demontaže i zidarskih radova, do završne obrade.</p></div>
+    <div class="card"><i class="fa-solid fa-couch"></i><h3>Namještaj po mjeri</h3><p>Pločasti namještaj koji se savršeno uklapa.</p></div>
+    <div class="card"><i class="fa-solid fa-comments"></i><h3>Konsultacije</h3><p>Niste sigurni odakle početi? Tu smo da vas vodimo.</p></div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <h2>Inspiracija za vaš dom</h2>
+  <div class="cards">
+    <a href="#galerija-spavace" class="card"><img src="spavaca.jpg" alt=""><h3>Spavaće sobe</h3></a>
+    <a href="#galerija-kuhinje" class="card"><img src="k5.jpg" alt=""><h3>Kuhinje</h3></a>
+    <a href="#galerija-kupatila" class="card"><img src="kupatilo.jpg" alt=""><h3>Kupatila</h3></a>
+    <a href="#galerija-dnevni" class="card"><img src="dnevni.jpg" alt=""><h3>Dnevni boravci</h3></a>
+  </div>
+</section>
+
+<section class="proces" id="proces">
+  <h2>Kreirajmo zajedno vaš omiljeni kutak</h2>
+  <div class="steps">
+    <div class="step"><div class="circle">1</div><h3>Upoznajmo se</h3><p>Kratki razgovor o vašim željama i potrebama.</p></div>
+    <div class="step"><div class="circle">2</div><h3>Vizualizacija</h3><p>Izrada realističnih 3D prikaza vašeg budućeg prostora.</p></div>
+    <div class="step"><div class="circle">3</div><h3>Planiranje i dogovor</h3><p>Precizna ponuda i vremenski okvir.</p></div>
+    <div class="step"><div class="circle">4</div><h3>Realizacija</h3><p>Izvodimo sve radove od A do Ž.</p></div>
+    <div class="step"><div class="circle">5</div><h3>Završni dodiri</h3><p>Uređenje, namještaj po mjeri i detalji koji prave razliku.</p></div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="kontakt-info">
+    <h2>Spremni ste za svoju viziju prostora?</h2>
+    <div class="kontakt-item"><i class="fa-solid fa-phone"></i> 062 468 177</div>
+    <div class="kontakt-item"><i class="fa-solid fa-envelope"></i> vizijaprostora@gmail.com</div>
+    <div class="kontakt-item"><i class="fa-brands fa-instagram"></i> @3d.vizijaprostora</div>
+  </div>
+  <div class="mapa">
+    <iframe src="https://www.google.com/maps?q=Bojni%C4%8Dka%20150%2C%20Sarajevo%2071000&output=embed" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<script>
+const hamburger=document.querySelector('.hamburger');
+const navLinks=document.querySelector('.nav-links');
+hamburger.addEventListener('click',()=>{navLinks.classList.toggle('active');});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
